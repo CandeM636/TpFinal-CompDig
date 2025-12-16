@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Event - Official Store</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+  <nav class="navbar navbar-expand-lg navbar-dark custom-navbar">
+    <div class="container">
+      <a class="navbar-brand" href="index.html">
+        <img src="logo.png" alt="Logo" class="logo-img">
+      </a>
+      
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNavTienda" aria-controls="navbarNavTienda" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      
+      <div class="collapse navbar-collapse justify-content-end" id="navbarNavTienda">
+        <ul class="navbar-nav gap-3">
+          <li class="nav-item"><a class="nav-link" href="index.html">Inicio</a></li>
+          <li class="nav-item"><a class="nav-link" href="lineup.html">Lineup</a></li>
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="tienda.html">Tienda</a></li>
+          <li class="nav-item"><a class="nav-link" href="espirituverde.html">Espíritu Verde</a></li>
+          <li class="nav-item"><a class="nav-link" href="contacto.html">Contacto</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <main class="tienda-main">
+    <div class="container-fluid store-container">
+        
+        <ul class="nav nav-tabs d-none" id="tiendaTabs" role="tablist">
+            <li class="nav-item" role="presentation">
+                <button class="nav-link active" id="tienda-tab" data-bs-toggle="tab" data-bs-target="#tienda" type="button" role="tab" aria-controls="tienda" aria-selected="true">Tienda</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="formulario-datos-tab" data-bs-toggle="tab" data-bs-target="#formulario-datos" type="button" role="tab" aria-controls="formulario-datos" aria-selected="false">Datos</button>
+            </li>
+            <li class="nav-item" role="presentation">
+                <button class="nav-link" id="formulario-pago-tab" data-bs-toggle="tab" data-bs-target="#formulario-pago" type="button" role="tab" aria-controls="formulario-pago" aria-selected="false">Pago</button>
+            </li>
+        </ul>
+        
+        <div class="tab-content" id="tiendaTabsContent">
+            
+            <div class="tab-pane fade show active" id="tienda" role="tabpanel" aria-labelledby="tienda-tab">
+                <section class="products-section py-5">
+                    <div class="container">
+                        <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4 justify-content-center">
+                            
+                            <div class="col">
+                                <div class="product-card" data-nombre="Remera" data-precio="20.000" data-img="imgs/remera-lolla.jpg" data-desc="Remera oficial del evento. Confeccionada con algodón orgánico de alta calidad. Diseño exclusivo y vibrante.">
+                                    <img src="remera-lolla.JPG" alt="Remera Lollapalooza" class="img-fluid product-image">
+                                    <h5 class="product-name">Remera</h5>
+                                    <p class="product-price">$20.000</p>
+                                    <button class="btn btn-buy" onclick="prepararCompra('Remera', 'imgs/remera-lolla.jpg', 'Remera oficial del evento. Confeccionada con algodón orgánico de alta calidad. Diseño exclusivo y vibrante.'); siguientePaso('formulario-datos-tab')">Comprar</button>
+                                </div>
+                            </div>
+                            
+                            <div class="col">
+                                <div class="product-card" data-nombre="Imán" data-precio="2.000" data-img="imgs/iman-lolla.jpg" data-desc="Imán coleccionable del logo del evento. Perfecto para decorar tu nevera o cualquier superficie metálica.">
+                                    <img src="iman-lolla.JPG" alt="Imán Lollapalooza" class="img-fluid product-image">
+                                    <h5 class="product-name">Imán</h5>
+                                    <p class="product-price">$2.000</p>
+                                    <button class="btn btn-buy" onclick="prepararCompra('Imán', 'imgs/iman-lolla.jpg', 'Imán coleccionable del logo del evento. Perfecto para decorar tu nevera o cualquier superficie metálica.'); siguientePaso('formulario-datos-tab')">Comprar</button>
+                                </div>
+                            </div>
+                            
+                            <div class="col">
+                                <div class="product-card" data-nombre="Medias" data-precio="8.000" data-img="imgs/medias-lolla.jpg" data-desc="Medias de diseño temático. Cómodas y resistentes, ideales para el día del evento. Talla única.">
+                                    <img src="medias-lolla.JPG" alt="Medias Lollapalooza" class="img-fluid product-image">
+                                    <h5 class="product-name">Medias</h5>
+                                    <p class="product-price">$8.000</p>
+                                    <button class="btn btn-buy" onclick="prepararCompra('Medias', 'imgs/medias-lolla.jpg', 'Medias de diseño temático. Cómodas y resistentes, ideales para el día del evento. Talla única.'); siguientePaso('formulario-datos-tab')">Comprar</button>
+                                </div>
+                            </div>
+                            
+                            <div class="col">
+                                <div class="product-card" data-nombre="Gorra" data-precio="10.000" data-img="imgs/gorra-lolla.jpg" data-desc="Gorra estilo beisbol con bordado del evento. Ajustable y de material transpirable. Protege del sol con estilo.">
+                                    <img src="gorra-lolla.JPG" alt="Gorra Lollapalooza" class="img-fluid product-image">
+                                    <h5 class="product-name">Gorra</h5>
+                                    <p class="product-price">$10.000</p>
+                                    <button class="btn btn-buy" onclick="prepararCompra('Gorra', 'imgs/gorra-lolla.jpg', 'Gorra estilo beisbol con bordado del evento. Ajustable y de material transpirable. Protege del sol con estilo.'); siguientePaso('formulario-datos-tab')">Comprar</button>
+                                </div>
+                            </div>
+                            
+                            <div class="col">
+                                <div class="product-card" data-nombre="Pin" data-precio="4.000" data-img="imgs/pin-lolla.jpg" data-desc="Pin metálico con diseño exclusivo. Ideal para mochilas o chaquetas. Edición limitada.">
+                                    <img src="pin-lolla.JPG" alt="Pin Lollapalooza" class="img-fluid product-image">
+                                    <h5 class="product-name">Pin</h5>
+                                    <p class="product-price">$4.000</p>
+                                    <button class="btn btn-buy" onclick="prepararCompra('Pin', 'imgs/pin-lolla.jpg', 'Pin metálico con diseño exclusivo. Ideal para mochilas o chaquetas. Edición limitada.'); siguientePaso('formulario-datos-tab')">Comprar</button>
+                                </div>
+                            </div>
+
+                            <div class="col">
+                                <div class="product-card" data-nombre="Totebag" data-precio="15.000" data-img="imgs/totebag-lolla.jpg" data-desc="Bolsa de tela reutilizable (Totebag). Perfecta para llevar tus pertenencias y ayudar al medio ambiente. Diseño minimalista.">
+                                    <img src="totebag-lolla.JPG" alt="Totebag Lollapalooza" class="img-fluid product-image">
+                                    <h5 class="product-name">Totebag</h5>
+                                    <p class="product-price">$15.000</p>
+                                    <button class="btn btn-buy" onclick="prepararCompra('Totebag', 'imgs/totebag-lolla.jpg', 'Bolsa de tela reutilizable (Totebag). Perfecta para llevar tus pertenencias y ayudar al medio ambiente. Diseño minimalista.'); siguientePaso('formulario-datos-tab')">Comprar</button>
+                                </div>
+                            </div>
+                            
+                        </div>
+                    </div>
+                </section>
+            </div>
+            
+            <div class="tab-pane fade store-form-wrapper" id="formulario-datos" role="tabpanel" aria-labelledby="formulario-datos-tab">
+                <section class="form-section d-flex justify-content-center align-items-center">
+                    <div class="form-card p-4 p-md-5 mx-3 mx-md-0 shadow-lg">
+                        <form id="datosForm">
+                            <div class="mb-4">
+                                <label for="nombre-apellido" class="form-label product-name">Nombre y apellido:</label>
+                                <input type="text" class="form-control form-control-lg store-input" id="nombre-apellido" placeholder="Nombre y apellido...">
+                            </div>
+                            <div class="mb-4">
+                                <label for="email" class="form-label product-name">Email:</label>
+                                <input type="email" class="form-control form-control-lg store-input" id="email" placeholder="Email...">
+                            </div>
+                            <div class="mb-5">
+                                <label for="direccion-envio" class="form-label product-name">Dirección de envío:</label>
+                                <input type="text" class="form-control form-control-lg store-input" id="direccion-envio" placeholder="Dirección de envío...">
+                            </div>
+                            <div class="d-grid">
+                                <button type="button" class="btn btn-lg btn-next" onclick="siguientePaso('formulario-pago-tab')">Siguiente</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+            
+            <div class="tab-pane fade store-form-wrapper" id="formulario-pago" role="tabpanel" aria-labelledby="formulario-pago-tab">
+                 <section class="form-section d-flex justify-content-center align-items-center">
+                    <div class="form-card p-4 p-md-5 mx-3 mx-md-0 shadow-lg">
+                        <form id="pagoForm">
+                            <div class="mb-4">
+                                <label for="numero-tarjeta" class="form-label product-name">Número de tarjeta:</label>
+                                <input type="text" class="form-control form-control-lg store-input" id="numero-tarjeta" placeholder="Número de tarjeta...">
+                            </div>
+                            <div class="mb-4">
+                                <label for="nombre-titular" class="form-label product-name">Nombre del titular:</label>
+                                <input type="text" class="form-control form-control-lg store-input" id="nombre-titular" placeholder="Nombre del titular...">
+                            </div>
+                            <div class="mb-4">
+                                <label for="fecha-vencimiento" class="form-label product-name">Fecha de vencimiento:</label>
+                                <input type="text" class="form-control form-control-lg store-input" id="fecha-vencimiento" placeholder="MM/AA">
+                            </div>
+                            <div class="mb-5">
+                                <label for="codigo-seguridad" class="form-label product-name">Código de seguridad:</label>
+                                <input type="text" class="form-control form-control-lg store-input" id="codigo-seguridad" placeholder="CVV">
+                            </div>
+                            <div class="d-flex justify-content-between gap-3">
+                                <button type="button" class="btn btn-lg btn-back flex-fill" onclick="siguientePaso('formulario-datos-tab')">Atrás</button>
+                                <button type="button" class="btn btn-lg btn-final-buy flex-fill" onclick="finalizarCompra()">Comprar</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+            </div>
+            
+        </div>
+    </div>
+  </main>
+  
+  <div class="store-overlay" id="overlayCompraFinalizada" style="display: none;">
+        <div class="overlay-content overlay-content-finalizado">
+            <h2 class="overlay-title">Finalizaste tu compra</h2>
+            <p class="overlay-message">¡Muchas gracias por tu compra! Revisa tu mail para ver tu compra, o salí de este menú para ver el Historial de Compra.</p>
+            
+            <div class="d-flex align-items-start gap-4 mt-4 mb-4">
+                <div class="overlay-image-placeholder">
+                    <img id="imagenArticuloFinalizado" src="" alt="Imagen del artículo" class="img-fluid" style="width: 100%; height: 100%; object-fit: cover; border-radius: 10px;">
+                </div>
+                <div>
+                    <p class="overlay-description" id="descripcionArticuloFinalizado">Descripción del artículo, Descripción del artículo, Descripción del artículo, Descripción del artículo, Descripción del artículo, Descripción del artículo, Descripción del artículo.</p>
+                    <h3 class="overlay-article-name" id="nombreArticuloFinalizado">// Artículo //</h3>
+                </div>
+            </div>
+            
+            <div class="d-flex justify-content-end gap-3 mt-3">
+                <button class="btn btn-custom-action" onclick="cerrarOverlay('overlayCompraFinalizada')">Cerrar</button>
+                <button class="btn btn-custom-action-secondary" onclick="mostrarHistorial()">Ver Historial</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="store-overlay" id="overlayHistorialCompra" style="display: none;">
+        <div class="overlay-content overlay-content-historial">
+            <h2 class="overlay-title historial-title">Historial de Compra</h2>
+            <hr class="historial-divider">
+            <div class="historial-table">
+                <div class="historial-header">
+                    <div class="historial-col">Articulo</div>
+                    <div class="historial-col">Fecha</div>
+                    <div class="historial-col">Precio</div>
+                </div>
+                <div id="historial-body" class="historial-body">
+                    </div>
+            </div>
+            
+            <div class="d-flex justify-content-center mt-4">
+                <button class="btn btn-custom-action" onclick="cerrarOverlay('overlayHistorialCompra')">Cerrar</button>
+            </div>
+        </div>
+    </div>
+
+
+  <footer class="bg-custom-violet text-white pt-4 pb-2">
+    <div class="container">
+        <div class="d-flex flex-column flex-md-row justify-content-between align-items-center">
+            <p class="mb-2 mb-md-0">© 2025 Proyecto Evento. Todos los derechos reservados.</p>
+            <div class="social-links d-flex gap-3">
+                <a href="#"><i class="fab fa-facebook-f text-white"></i></a>
+                <a href="#"><i class="fab fa-twitter text-white"></i></a>
+                <a href="#"><i class="fab fa-instagram text-white"></i></a>
+            </div>
+        </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  
+  <script>
+    // Variable para almacenar la información del artículo comprado
+    let articuloSeleccionado = {};
+    const historialDeCompras = [
+        { articulo: "Remera", fecha: "20/07/2025", precio: "$20.000" },
+        { articulo: "Medias", fecha: "15/06/2025", precio: "$8.000" },
+        { articulo: "Gorra", fecha: "01/05/2025", precio: "$10.000" }
+    ];
+
+    function siguientePaso(tabId) {
+        const triggerEl = document.getElementById(tabId);
+        if (triggerEl) {
+            const tab = new bootstrap.Tab(triggerEl);
+            tab.show();
+        }
+    }
+    
+    function prepararCompra(nombre, imagen, descripcion) {
+        articuloSeleccionado = { nombre, imagen, descripcion };
+    }
+
+    function finalizarCompra() {
+        const hoy = new Date();
+        const fechaCompra = `${hoy.getDate().toString().padStart(2, '0')}/${(hoy.getMonth() + 1).toString().padStart(2, '0')}/${hoy.getFullYear()}`;
+        
+        // Encontrar el precio del artículo seleccionado
+        const productoEnLista = document.querySelector(`.product-card[data-nombre="${articuloSeleccionado.nombre}"]`);
+        const precioProducto = productoEnLista ? productoEnLista.getAttribute('data-precio') : "0";
+        
+        historialDeCompras.push({ 
+            articulo: articuloSeleccionado.nombre, 
+            fecha: fechaCompra, 
+            precio: `$${precioProducto}`
+        });
+        
+        //Rellenar los datos del modal de Compra Finalizada
+        document.getElementById('nombreArticuloFinalizado').textContent = `// ${articuloSeleccionado.nombre.toUpperCase()} //`;
+        document.getElementById('descripcionArticuloFinalizado').textContent = articuloSeleccionado.descripcion;
+        document.getElementById('imagenArticuloFinalizado').src = articuloSeleccionado.imagen;
+
+        //Mostrar Compra Finalizada
+        document.getElementById('overlayCompraFinalizada').style.display = 'flex';
+    }
+
+    function cerrarOverlay(overlayId) {
+        document.getElementById(overlayId).style.display = 'none';
+    }
+    
+    function mostrarHistorial() {
+        // Cerrar la pantalla de Compra Finalizada
+        cerrarOverlay('overlayCompraFinalizada');
+        
+        //Cargar el historial en la tabla
+        const historialBody = document.getElementById('historial-body');
+        historialBody.innerHTML = ''; 
+
+        historialDeCompras.slice().reverse().forEach(item => { 
+            const row = document.createElement('div');
+            row.classList.add('historial-row');
+            row.innerHTML = `
+                <div class="historial-col historial-item-articulo">${item.articulo}</div>
+                <div class="historial-col historial-item-fecha">${item.fecha}</div>
+                <div class="historial-col historial-item-precio">${item.precio}</div>
+            `;
+            historialBody.appendChild(row);
+        });
+
+        // Mostrar el Historial
+        document.getElementById('overlayHistorialCompra').style.display = 'flex';
+    }
+  </script>
+</body>
+</html>
